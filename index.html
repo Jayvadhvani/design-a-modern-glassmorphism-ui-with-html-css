@@ -1,0 +1,317 @@
+<!DOCTYPE html><html lang="en"><head>
+  
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design a Modern Glassmorphism UI with HTML &amp; CSS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #161623;
+      overflow: hidden;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(#ffc107, #e91e63);
+      border-radius: 50%;
+      transform: translate(-250px, -120px);
+      box-shadow: 0 0 50px rgba(233, 30, 99, 0.5);
+      animation: float 6s ease-in-out infinite;
+    }
+    body::after {
+      content: '';
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      background: linear-gradient(#2196f3, #31ff38);
+      border-radius: 50%;
+      transform: translate(250px, 150px);
+      box-shadow: 0 0 50px rgba(33, 150, 243, 0.5);
+      animation: float 6s ease-in-out infinite;
+      animation-delay: -3s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(-250px, -120px); }
+      50% { transform: translate(-250px, -140px); }
+    }
+    body::after {
+      animation: float2 6s ease-in-out infinite;
+    }
+    @keyframes float2 {
+      0%, 100% { transform: translate(250px, 150px); }
+      50% { transform: translate(250px, 170px); }
+    }
+
+    .glass-card {
+      position: relative;
+      width: 500px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      z-index: 10;
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease;
+      overflow: hidden;
+    }
+    
+    .glass-card:hover {
+      transform: translateY(-10px);
+    }
+
+    /* Glossy shine effect */
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(to right, rgba(255,255,255,0.05), rgba(255,255,255,0));
+      transform: skewX(-20deg) translateX(-150%);
+      transition: 0.5s;
+    }
+    .glass-card:hover::before {
+      transform: skewX(-20deg) translateX(250%);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      color: #fff;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .chip {
+      width: 50px;
+      height: 35px;
+      background: linear-gradient(135deg, #e3c155 0%, #ad8718 100%);
+      border-radius: 8px;
+      position: relative;
+    }
+    .chip::before {
+      content: '';
+      position: absolute;
+      top: 15px; left: 0; right: 0;
+      height: 2px;
+      background: rgba(0,0,0,0.2);
+    }
+    .chip::after {
+      content: '';
+      position: absolute;
+      left: 15px; top: 0; bottom: 0;
+      width: 2px;
+      background: rgba(0,0,0,0.2);
+    }
+
+    .card-details {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .card-number {
+      color: #fff;
+      font-size: 28px;
+      letter-spacing: 4px;
+      font-family: 'Courier New', Courier, monospace;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .card-footer .group {
+      display: flex;
+      flex-direction: column;
+    }
+    .card-footer .group span:first-child {
+      font-size: 10px;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+      opacity: 0.8;
+    }
+    .card-footer .group span:last-child {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 2px;
+    }
+
+    /* Small dots decor */
+    .dots {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      display: flex;
+      gap: 5px;
+    }
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dots span:nth-child(1) { background: #ff3e3e; }
+    .dots span:nth-child(2) { background: #ffb900; }
+
+    @media (max-width: 600px) {
+      .glass-card {
+        width: 90%;
+        height: auto;
+        min-height: 250px;
+        padding: 20px;
+      }
+      .card-number { font-size: 22px; }
+      body::before { width: 300px; height: 300px; transform: translate(-150px, -100px); }
+      body::after { width: 250px; height: 250px; transform: translate(150px, 120px); }
+      
+      @keyframes float {
+        0%, 100% { transform: translate(-150px, -100px); }
+        50% { transform: translate(-150px, -120px); }
+      }
+      @keyframes float2 {
+        0%, 100% { transform: translate(150px, 120px); }
+        50% { transform: translate(150px, 140px); }
+      }
+    }
+  </style>
+
+            <meta name="description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="robots" content="index, follow">
+            <meta property="og:title" content="Design a Modern Glassmorphism UI with HTML &amp; CSS">
+            <meta property="og:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta property="og:image" content="https://codescompiler.com/images/posts/design-a-modern-glassmorphism-ui-with-html-css-2.png">
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="Design a Modern Glassmorphism UI with HTML &amp; CSS">
+            <meta name="twitter:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="twitter:image" content="https://codescompiler.com/images/posts/design-a-modern-glassmorphism-ui-with-html-css-2.png">
+          </head>
+<body>
+
+<!-- ── CODESCOMPILER DEMO HEADER ── -->
+<style>
+  #cc-demo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 48px;
+    background: #1a1b26;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: white;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999999;
+  }
+  #cc-demo-header a { text-decoration: none; color: white; }
+  .cc-logo { font-size: 14px; font-weight: 900; }
+  .cc-logo span { color: #04aa6d; }
+  .cc-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.12); margin: 0 12px; }
+  .cc-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.65); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-actions { display: flex; gap: 8px; }
+  .cc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: rgba(255,255,255,0.7);
+  }
+  .cc-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+  .cc-btn svg { width: 14px; height: 14px; }
+  @media (max-width: 600px) {
+    .cc-title { display: none; }
+    .cc-btn span { display: none; }
+  }
+</style>
+<header id="cc-demo-header">
+  <div style="display: flex; align-items: center; overflow: hidden;">
+    <a href="https://codescompiler.com" class="cc-logo" target="_blank" rel="dofollow"><span>Codes</span>Compiler</a>
+    <div class="cc-sep"></div>
+    <h1 class="cc-title" title="Design a Modern Glassmorphism UI with HTML & CSS" style="margin: 0; font-size: 13px; font-weight: 600;">📺 Design a Modern Glassmorphism UI with HTML & CSS</h1>
+  </div>
+  <div class="cc-actions">
+    <a href="https://codescompiler.com/blog/design-a-modern-glassmorphism-ui-with-html-css-2" class="cc-btn" target="_blank" rel="dofollow" title="Read the full post">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+      <span>Back to Post</span>
+    </a>
+    <a href="index.html" class="cc-btn" target="_blank" download="design-a-modern-glassmorphism-ui-with-html-css-2.html" title="Download source file">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+      <span>Download</span>
+    </a>
+    <button onclick="document.getElementById('cc-demo-header').style.display='none'" class="cc-btn" title="Hide header for fullscreen view">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l5-5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+      <span>Fullscreen</span>
+    </button>
+  </div>
+</header>
+<!-- ================================== -->
+
+
+  <div class="glass-card">
+    <div class="dots">
+      <span></span>
+      <span></span>
+    </div>
+    
+    <div class="card-header">
+      <div class="logo">VISA</div>
+      <div class="chip"></div>
+    </div>
+
+    <div class="card-details">
+      <div class="card-number">4000 1234 5678 9010</div>
+    </div>
+
+    <div class="card-footer">
+      <div class="group">
+        <span>Card Holder</span>
+        <span>ALEXANDER SMITH</span>
+      </div>
+      <div class="group">
+        <span>Expires</span>
+        <span>12/28</span>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>
